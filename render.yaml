@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: yaredo-cafe
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    plan: free
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
